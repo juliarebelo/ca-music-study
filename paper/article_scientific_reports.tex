@@ -1,0 +1,111 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[portuguese]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[margin=1.7cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\title{\textbf{Estrutura espectral, informacional e intervalar de sequências simbólicas geradas por autômatos celulares elementares 1D sob dois mapeamentos determinísticos}}
+\author{[Seu Nome]$^{1}$ \\ \small $^{1}$[Departamento / Instituição -- Fundamentos de Autômatos Celulares]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Autômatos celulares elementares (ECAs) unidimensionais são frequentemente empregados na geração algorítmica de sequências musicais, mas avaliações costumam depender de escolhas subjetivas de mapeamento, omissão do corte de transiente e ausência de controles estatísticos. Comparamos quantitativamente as regras 250 (Classe~I), 90 (Classe~II), 30 (Classe~III) e 110 (Classe~IV) contra ruído uniforme discreto em $[0,15]$, em redes periódicas ($N=128$, $T=256$, 30 sementes aleatórias mais condição inicial de célula única). Avaliamos o corte de transiente (\texttt{burn\_in} $\in\{0,64,128\}$) e dois mapeamentos sem viés pentatônico: janela binária central de 4 bits (\texttt{window4}) e soma local de 15 células (\texttt{density15}), projetados bijetivamente em 16 graus diatônicos de Dó maior (C4--D6, voz única, 120~BPM, colcheias). Após \texttt{burn\_in} $=128$, as Regras 250 e 90 colapsaram em estados constantes (densidade $1{,}000$ e $0{,}000$; $H_1=0{,}000$~bits; razão \texttt{zlib} $=0{,}047$). Nenhuma regra exibiu espectro rosa ($\beta=1$): a Regra 110 apresentou inclinação média próxima de zero ($\beta=-0{,}076\pm0{,}307$ em \texttt{window4} e $-0{,}011\pm0{,}236$ em \texttt{density15}; $p_{\mathrm{Holm}}\ge 0{,}739$ vs.\ uniforme; $R^2\le 0{,}022$), enquanto a Regra 30 exibiu inclinação negativa ($\beta=-0{,}322\pm0{,}105$ e $-0{,}625\pm0{,}137$). Os intervalos dependeram fortemente do mapeamento: em \texttt{window4}, a Regra 110 apresentou menos graus conjuntos que o controle uniforme ($0{,}066$ vs.\ $0{,}119$; $p_{\mathrm{Holm}}=1{,}95\times10^{-4}$), mas em \texttt{density15} apresentou a maior fração de graus conjuntos ($0{,}363\pm0{,}083$) e a menor de saltos grandes ($0{,}059\pm0{,}027$).
+\end{abstract}
+
+\section*{Introduction}
+Autômatos celulares (CAs) são sistemas dinâmicos discretos nos quais regras locais simples originam dinâmicas globais variadas~\cite{vonneumann1966,wolfram2002}. Nos ECAs 1D, cada célula binária é atualizada pela sua vizinhança de raio 1 (256 regras possíveis). As regras 250 (\texttt{11111010}$_2$), 90 (\texttt{01011010}$_2$), 30 (\texttt{00011110}$_2$) e 110 (\texttt{01101110}$_2$) exemplificam, respectivamente, repetição, aninhamento fractal, comportamento pseudoaleatório e estruturas localizadas com universalidade computacional~\cite{cook2004,cos126}.
+
+Na sonificação algorítmica, costuma-se hipotetizar que a Regra 110 se aproximaria de ruído rosa ($S(f)\propto 1/f^\beta$, $\beta\approx 1$), observado em séries musicais humanas~\cite{voss1975}. Contudo, três fatores podem enviesar essa avaliação: escalas pentatônicas, inclusão do transiente inicial e confusão entre dinâmica da regra e operador de leitura. Aqui testamos quantitativamente as quatro regras contra ruído uniforme em $[0,15]$, isolando corte de transiente, condição inicial e mapeamento.
+
+\section*{Results}
+\subsection*{Transiente e colapso em regime estacionário}
+Em $N=128$ periódico ($n=30$ sementes), a Regra 250 saturou rapidamente para todo-1 (densidade $0{,}996\pm0{,}001$ em \texttt{burn\_in}$=0$; $1{,}000\pm0{,}000$ em $64$ e $128$). Por linearidade em $\mathbb{F}_2$ em $N=2^7=128$, a Regra 90 colapsou para todo-0 em no máximo $N/2=64$ passos~\cite{martin1984} ($0{,}124\pm0{,}003$ em $0$; $0{,}000\pm0{,}000$ em $64$ e $128$). As Regras 30 e 110 permaneceram ativas (densidades $0{,}500\pm0{,}001$ e $0{,}570\pm0{,}004$ após \texttt{burn\_in}$=128$).
+
+Incluir o transiente gerou $\beta$ positivo aparente na Regra 90 ($0{,}662\pm0{,}108$ em \texttt{window4}; $1{,}009\pm0{,}118$ em \texttt{density15}, \texttt{burn\_in}$=0$) e na Regra 110 de semente única (\texttt{single\_right}: $\beta=1{,}198$, $R^2=0{,}412$ em \texttt{density15}, \texttt{burn\_in}$=0$, caindo para $\beta=0{,}368$, $R^2=0{,}037$ em \texttt{burn\_in}$=128$). Em \texttt{single\_center}, a Regra 250 manteve oscilação xadrez de período 2 ($H_1=1{,}000$, $H_2=0{,}000$, razão \texttt{zlib} $=0{,}051$).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig1_spacetime_and_pianoroll.png}
+\caption{Diagramas espaço-tempo ($N=128$, semente 0, contorno periódico, corte $t=128$ tracejado) das Regras 250, 90, 30 e 110 (a--d) e trechos de \textit{piano-roll} em Dó maior (e--f).}
+\label{fig:1}
+\end{figure*}
+
+\subsection*{Espectro $1/f^\beta$, entropia e intervalos}
+Após \texttt{burn\_in}$=128$ (Tabela~\ref{tab:summary}, Figs.~\ref{fig:2}--\ref{fig:3}), os testes Kruskal-Wallis foram significativos em todas as métricas ($H\ge 36{,}333$, $p\le 1{,}29\times10^{-8}$ para $\beta$; $H\ge 118{,}85$, $p\le 9{,}40\times10^{-25}$ nas demais). As Regras 250 e 90 tiveram variância nula ($n_{\mathrm{valido}}=0$ para $\beta$).
+
+Nenhuma regra reproduziu ruído rosa: a Regra 110 apresentou $\beta$ médio próximo de zero ($R^2\le 0{,}022$), indistinguível do ruído uniforme ($p_{\mathrm{Holm}}=0{,}994$ em \texttt{window4}; $0{,}739$ em \texttt{density15}), com picos harmônicos discretos no espectro. A Regra 30 apresentou inclinação negativa em ambos os mapeamentos, mais acentuada em \texttt{density15} ($\beta=-0{,}625\pm0{,}137$, $R^2=0{,}165\pm0{,}061$; $p_{\mathrm{Holm}}=9{,}06\times10^{-11}$ vs.\ uniforme).
+
+Em \texttt{window4}, a Regra 30 igualou o ruído uniforme em $H_1$ ($3{,}961$ vs.\ $3{,}960$~bits; $p_{\mathrm{Holm}}=1{,}000$), mas caiu em $H_2$ condicional ($1{,}406$ vs.\ $3{,}198$~bits; $p_{\mathrm{Holm}}=1{,}21\times10^{-10}$) devido à sobreposição causal da janela. Em \texttt{density15}, sua entropia marginal ($2{,}976\pm0{,}093$~bits) aproximou-se da binomial $\mathrm{Bin}(15,0{,}5)$ ($3{,}000$~bits). A Regra 110 manteve posição intermediária em $H_1\times\text{zlib}$ em ambos os operadores (Fig.~\ref{fig:4}d), mas seus intervalos se inverteram entre \texttt{window4} (graus conjuntos $0{,}066\pm0{,}043$, inferior ao uniforme $0{,}119\pm0{,}022$, $p_{\mathrm{Holm}}=1{,}95\times10^{-4}$; saltos grandes $0{,}636\pm0{,}054$) e \texttt{density15} (graus conjuntos $0{,}363\pm0{,}083$, saltos grandes $0{,}059\pm0{,}027$, repetição $0{,}351\pm0{,}102$; $p_{\mathrm{Holm}}\le 3{,}33\times10^{-10}$ vs.\ R30 e uniforme).
+
+\begin{table*}[t]
+\centering
+\caption{Médias $\pm$ DP em regime estacionário (\texttt{burn\_in} $=128$, $n=30$ sementes por grupo).}
+\label{tab:summary}
+\small
+\begin{tabular}{llccccccc}
+\toprule
+Mapeam. & Grupo & $H_1$ bruto & $H_2$ cond. & \texttt{zlib} bruto & $\beta$ bruto ($R^2$) & $|\Delta|$ (st) & Conj. (1--2 st) & Saltos ($\ge 7$ st) \\
+\midrule
+\texttt{window4} & R250 & $0{,}000\pm0{,}000$ & $0{,}000\pm0{,}000$ & $0{,}047\pm0{,}000$ & n/a & $0{,}00\pm0{,}00$ & $0{,}000\pm0{,}000$ & $0{,}000\pm0{,}000$ \\
+\texttt{window4} & R90  & $0{,}000\pm0{,}000$ & $0{,}000\pm0{,}000$ & $0{,}047\pm0{,}000$ & n/a & $0{,}00\pm0{,}00$ & $0{,}000\pm0{,}000$ & $0{,}000\pm0{,}000$ \\
+\texttt{window4} & R30  & $3{,}961\pm0{,}018$ & $1{,}406\pm0{,}031$ & $0{,}497\pm0{,}012$ & $-0{,}322\pm0{,}105\,(0{,}058)$ & $10{,}30\pm0{,}43$ & $0{,}090\pm0{,}024$ & $0{,}636\pm0{,}024$ \\
+\texttt{window4} & R110 & $3{,}371\pm0{,}334$ & $0{,}567\pm0{,}238$ & $0{,}235\pm0{,}078$ & $-0{,}076\pm0{,}307\,(0{,}022)$ & $9{,}73\pm0{,}68$ & $0{,}066\pm0{,}043$ & $0{,}636\pm0{,}054$ \\
+\texttt{window4} & Unif. & $3{,}960\pm0{,}015$ & $3{,}198\pm0{,}050$ & $0{,}606\pm0{,}005$ & $-0{,}009\pm0{,}126\,(0{,}008)$ & $9{,}19\pm0{,}38$ & $0{,}119\pm0{,}022$ & $0{,}599\pm0{,}030$ \\
+\midrule
+\texttt{density15} & R250 & $0{,}000\pm0{,}000$ & $0{,}000\pm0{,}000$ & $0{,}047\pm0{,}000$ & n/a & $0{,}00\pm0{,}00$ & $0{,}000\pm0{,}000$ & $0{,}000\pm0{,}000$ \\
+\texttt{density15} & R90  & $0{,}000\pm0{,}000$ & $0{,}000\pm0{,}000$ & $0{,}047\pm0{,}000$ & n/a & $0{,}00\pm0{,}00$ & $0{,}000\pm0{,}000$ & $0{,}000\pm0{,}000$ \\
+\texttt{density15} & R30  & $2{,}976\pm0{,}093$ & $2{,}401\pm0{,}064$ & $0{,}526\pm0{,}009$ & $-0{,}625\pm0{,}137\,(0{,}165)$ & $4{,}49\pm0{,}33$ & $0{,}228\pm0{,}033$ & $0{,}238\pm0{,}042$ \\
+\texttt{density15} & R110 & $2{,}219\pm0{,}331$ & $1{,}845\pm0{,}319$ & $0{,}328\pm0{,}076$ & $-0{,}011\pm0{,}236\,(0{,}017)$ & $2{,}10\pm0{,}46$ & $0{,}363\pm0{,}083$ & $0{,}059\pm0{,}027$ \\
+\texttt{density15} & Unif. & $3{,}960\pm0{,}015$ & $3{,}198\pm0{,}050$ & $0{,}606\pm0{,}005$ & $-0{,}009\pm0{,}126\,(0{,}008)$ & $9{,}19\pm0{,}38$ & $0{,}119\pm0{,}022$ & $0{,}599\pm0{,}030$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{../figures/fig2_spectral_psd.png}
+\caption{Densidade espectral de potência (mediana e IQR) e distribuições do expoente $\beta$ em \texttt{window4} e \texttt{density15} após \texttt{burn\_in} $=128$.}
+\label{fig:2}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig3_complexity_and_intervals.png}
+\caption{Comparação de $H_1$, $H_2$ condicional, razão \texttt{zlib} e métricas intervalares MIDI entre os cinco grupos ($n=30$ cada; \texttt{burn\_in} $=128$).}
+\label{fig:3}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig4_transient_and_mapping_sensitivity.png}
+\caption{Densidade e atividade temporais (a--b), sensibilidade de $H_1$ ao corte de transiente (c) e espaço $H_1\times\text{zlib}$ incluindo sementes únicas (d).}
+\label{fig:4}
+\end{figure*}
+
+\section*{Discussion}
+Os resultados mostram que, em regime estacionário ($N=128$, periódico), a Regra 110 não se comporta como ruído $1/f$ e não domina uniformemente métricas intervalares. O único invariante robusto a ambos os mapeamentos foi sua posição intermediária entre os estados constantes (R250/R90) e a Regra 30/ruído uniforme no espaço $H_1\times\text{zlib}$. Em contrapartida, a leitura posicional \texttt{window4} amplificou saltos na Regra 110, enquanto a soma local \texttt{density15} atuou como filtro espacial e produziu maioria de passos curtos e repetições. Entre as limitações estão o uso de $N=128$ (potência de 2 que extingue a Regra 90 periódica), $T=256$ (piso de cabeçalho \texttt{zlib} em $0{,}047$ e teto de codificação 1 byte/símbolo), voz única isócrona e ausência de teste perceptual humano.
+
+\section*{Methods}
+Reutilizamos \texttt{init\_state} e \texttt{step\_rule} de \texttt{src/rule110.py} ($N=128$, $T=256$, contorno periódico, 30 sementes aleatórias mais inicialização de célula única). Cada execução simulou $256+128=384$ passos para comparar \texttt{burn\_in} $\in\{0,64,128\}$, adotando $128$ como regime estacionário. Dois mapeamentos sem viés pentatônico projetaram índices em $\{0,\dots,15\}$ de forma bijetiva na escala de Dó maior (MIDI 60--86, C4--D6): \texttt{window4} (4 bits centrais em big-endian) e \texttt{density15} (soma de 15 células centrais). Áudio de voz única (120~BPM, colcheias de 0,25~s) foi exportado em MIDI (\texttt{mido} com fallback SMF) e WAV senoidal PCM 16-bit (22050~Hz, envelope de 10~ms). Métricas calculadas no índice bruto e MIDI incluíram $H_1$, $H_2=H(X_t\mid X_{t-1})$, razão \texttt{zlib} (nível 9), $\beta$ e $R^2$ via regressão log--log do periodograma FFT unilateral (média removida, DC excluído) e intervalos absolutos (repetição $\Delta=0$, graus conjuntos $1\le|\Delta|\le 2$~st, saltos $\ge 7$~st). Testes Kruskal-Wallis e Mann-Whitney U bicaudais aplicaram correções Holm-Bonferroni e Bonferroni~\cite{holm1979} ($\alpha=0{,}05$).
+
+\section*{Data and Code Availability}
+Código, testes, CSVs (\texttt{results/}), figuras 300~dpi (\texttt{figures/}) e exemplos MIDI/WAV (\texttt{audio/}) são integralmente reproduzidos por \texttt{python run\_all.py}.
+
+\begin{thebibliography}{9}
+\bibitem{vonneumann1966} von Neumann, J. \textit{Theory of Self-Reproducing Automata} (Univ. Illinois Press, 1966).
+\bibitem{wolfram2002} Wolfram, S. \textit{A New Kind of Science} (Wolfram Media, 2002).
+\bibitem{cook2004} Cook, M. Universality in elementary cellular automata. \textit{Complex Systems} \textbf{15}, 1--40 (2004).
+\bibitem{cos126} Princeton University, COS 126. \textit{Lecture P4: Cellular Automata} (Fall 2002).
+\bibitem{voss1975} Voss, R. F. \& Clarke, J. `1/f noise' in music and speech. \textit{Nature} \textbf{258}, 317--318 (1975).
+\bibitem{martin1984} Martin, O., Odlyzko, A. M. \& Wolfram, S. Algebraic properties of cellular automata. \textit{Commun. Math. Phys.} \textbf{93}, 219--258 (1984).
+\bibitem{holm1979} Holm, S. A simple sequentially rejective multiple test procedure. \textit{Scand. J. Stat.} \textbf{6}, 65--70 (1979).
+\end{thebibliography}
+
+\end{document}
