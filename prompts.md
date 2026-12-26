@@ -58,16 +58,6 @@ Este documento registra de forma transparente como ferramentas de Inteligência 
 
 ---
 
-### 4. Solicitação deste registro de prompts (18:47)
-
-**Prompt enviado:**
-> eu fiz algumas alteraçoes no código e está funcionando bem. O professor orientou que colocassémos o texto prompt IA que foi utilizado. Modifique nada mais no projeto mas adicona um file com o nome prompts.md mostrando como a IA foi usada no projeto (a conversa que eu tive nesse chat)
-
-**Como a IA ajudou:**
-* Adicionou exclusivamente este arquivo (`prompts.md`) na raiz do projeto, sem alterar nenhum outro arquivo existente.
-
----
-
 ## Papel do estudante e revisão posterior
 
 * O estudante forneceu o problema, o material de referência da disciplina e a implementação base do simulador (`rule110.py`), orientou o desenho experimental e os critérios de rigor científico (remoção de viés pentatônico, análise de transiente, múltiplos controles e ausência de linguagem subjetiva), e realizou alterações e validações próprias no código após a geração inicial.
